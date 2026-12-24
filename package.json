@@ -1,0 +1,13 @@
+{
+  "name": "stoergeist-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Störgeist Studio — eigenständige Musik-App (Mixer & Reaktor, Beat, DAW/Melodie, Begleitung, Bass, FX, Modulation, Song-Entropie).",
+  "scripts": {
+    "test": "node --test tests/prime.test.js tests/beat.test.js tests/beat-audio.test.js tests/bass.test.js tests/bass-audio.test.js tests/melody.test.js tests/melody-audio.test.js tests/fx.test.js tests/fx-audio.test.js tests/knob.test.js tests/mixer.test.js tests/machine.test.js tests/machine-audio.test.js tests/machine-daw.test.js tests/machine-daw-audio.test.js tests/modulation.test.js tests/entropy-score.test.js",
+    "check": "node --check prime.js && node --check knob.js && node --check beat.js && node --check beat-audio.js && node --check beat-view.js && node --check bass.js && node --check bass-audio.js && node --check bass-view.js && node --check melody.js && node --check melody-audio.js && node --check melody-view.js && node --check fx.js && node --check fx-audio.js && node --check fx-view.js && node --check modulation.js && node --check modulation-view.js && node --check machine.js && node --check machine-audio.js && node --check machine-view.js && node --check machine-daw.js && node --check machine-daw-audio.js && node --check machine-daw-view.js && node --check entropy-score.js && node --check entropy-score-view.js && node --check mixer.js && node --check mixer-view.js && node --check astro.js && node --check symbolic-astro.js && node --check app.js"
+  },
+  "dependencies": {
+    "astronomy-engine": "^2.1.19"
+  }
+}

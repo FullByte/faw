@@ -1,0 +1,61 @@
+/* modulation.css — Störgeist-Modulations-Racks (LFO + Trigger) */
+
+.modulation-rack {
+  margin-top: 10px;
+}
+
+.mod-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid #293d34;
+  border-radius: 8px;
+  background: rgba(12, 24, 20, 0.6);
+}
+
+.mod-row + .mod-row {
+  margin-top: 6px;
+}
+
+.mod-label {
+  min-width: 52px;
+  color: #9fd8b4;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mod-toggle {
+  width: 15px;
+  height: 15px;
+  accent-color: #f6c85f;
+  cursor: pointer;
+}
+
+.mod-select {
+  padding: 3px 6px;
+  border: 1px solid #3f5b4c;
+  border-radius: 6px;
+  color: #d7e4dc;
+  background: rgba(16, 31, 26, 0.9);
+  font-size: 11px;
+}
+
+.mod-range {
+  width: 90px;
+  accent-color: #f6c85f;
+}
+
+.mod-range:disabled {
+  opacity: 0.35;
+}
+
+.mod-value {
+  min-width: 52px;
+  color: #f6c85f;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 11px;
+}

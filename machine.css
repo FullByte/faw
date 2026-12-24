@@ -1,0 +1,382 @@
+.machine-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.machine-tab {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid #293d34;
+  border-radius: 8px;
+  color: #91a69b;
+  background: #0d1512;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.machine-tab output {
+  color: #c5f277;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.machine-tab[aria-selected="true"] {
+  border-color: #c5f277;
+  color: #d7f8b5;
+  background: #1d3329;
+}
+
+.machine-tab-panel {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #293d34;
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(20, 38, 31, 0.82), rgba(11, 23, 20, 0.96));
+}
+
+.machine-tab-panel[hidden] {
+  display: none;
+}
+
+.machine-tab-panel .section-heading output {
+  color: #c5f277;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 10px;
+}
+
+.machine-table {
+  width: 100%;
+  margin-bottom: 10px;
+  border-collapse: collapse;
+  font-size: 10px;
+}
+
+.machine-table th,
+.machine-table td {
+  padding: 4px 8px;
+  border-bottom: 1px solid #1d3329;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.machine-table th {
+  color: #91a69b;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.machine-table td {
+  color: #edf5f0;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+.machine-table td.machine-table-rate {
+  color: #91a69b;
+}
+
+.machine-table .machine-param-cell {
+  position: relative;
+  text-align: right;
+}
+
+.machine-param-value {
+  display: inline-block;
+  min-width: 64px;
+  padding: 2px 8px;
+  border: 1px solid #3f5b4c;
+  border-radius: 6px;
+  color: #d7f8b5;
+  background: #101f1a;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 10px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.machine-param-value:hover,
+.machine-param-value:focus-visible {
+  border-color: #c5f277;
+  outline: none;
+}
+
+.machine-popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 40;
+  min-width: 190px;
+  padding: 10px;
+  border: 1px solid #3f5b4c;
+  border-radius: 10px;
+  background: #0b1714;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  text-align: left;
+}
+
+.machine-popover[hidden] {
+  display: none;
+}
+
+.machine-popover label {
+  display: grid;
+  gap: 6px;
+  color: #91a69b;
+  font-size: 10px;
+}
+
+.machine-popover input[type="range"] {
+  width: 100%;
+  margin: 0;
+  accent-color: #c5f277;
+}
+
+.machine-popover select {
+  padding: 4px;
+  border: 1px solid #3f5b4c;
+  border-radius: 5px;
+  color: #edf5f0;
+  background: #0b1714;
+  font: inherit;
+  font-size: 10px;
+}
+
+.workflow-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.workflow-actions button {
+  padding: 7px 10px;
+  border: 1px solid #3f5b4c;
+  border-radius: 7px;
+  color: #d7f8b5;
+  background: #1d3329;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.workflow-actions button:hover {
+  border-color: #c5f277;
+}
+
+.workflow-actions button:focus-visible,
+.workflow-step:focus-visible {
+  outline: 2px solid #c5f277;
+  outline-offset: 2px;
+}
+
+.workflow-actions button[aria-pressed="true"] {
+  color: #ff9f8f;
+  border-color: #ff9f8f;
+}
+
+.workflow-auto {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #91a69b;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.workflow-auto input {
+  accent-color: #c5f277;
+}
+
+.machine-audio-message {
+  margin: 0 0 8px;
+  color: #ffab9e;
+  font-size: 10px;
+}
+
+.machine-scope {
+  display: block;
+  width: 100%;
+  height: 110px;
+  border: 1px solid #21342c;
+  border-radius: 9px;
+  background: radial-gradient(circle at 50% 50%, rgba(197, 242, 119, 0.05), transparent 70%), #07100e;
+}
+
+.machine-scope-grid {
+  stroke: #21342c;
+  stroke-width: 1;
+  stroke-dasharray: 4 5;
+  vector-effect: non-scaling-stroke;
+}
+
+.machine-scope-line {
+  fill: none;
+  stroke: #c5f277;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 3px rgba(197, 242, 119, 0.45));
+}
+
+.workflow-stages {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  margin: 10px 0;
+}
+
+.workflow-stage {
+  position: relative;
+  min-width: 0;
+}
+
+.workflow-stage-button {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 5px 4px;
+  border: 1px solid #21342c;
+  border-radius: 6px;
+  color: #91a69b;
+  background: #0b1714;
+  font-size: 9px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.workflow-stage-button:hover,
+.workflow-stage-button[aria-expanded="true"] {
+  border-color: #c5f277;
+  color: #edf5f0;
+}
+
+.workflow-stage-value {
+  display: block;
+  overflow: hidden;
+  color: #d7f8b5;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workflow-stage-popover {
+  left: 0;
+  right: auto;
+  min-width: 170px;
+}
+
+.workflow-stage-param {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 8px;
+  color: #91a69b;
+  font-size: 10px;
+}
+
+.workflow-stage-param:last-child {
+  margin-bottom: 0;
+}
+
+.workflow-stage-param output {
+  color: #d7f8b5;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+.workflow-steps {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.workflow-step {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid #3f5b4c;
+  border-radius: 5px;
+  color: #91a69b;
+  background: #0b1714;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.workflow-step:hover {
+  border-color: #c5f277;
+}
+
+.workflow-step.is-active {
+  border-color: #c5f277;
+  color: #07100e;
+  background: #c5f277;
+  box-shadow: 0 0 8px rgba(197, 242, 119, 0.25);
+}
+
+.workflow-step.is-current {
+  outline: 2px solid #f6c85f;
+  outline-offset: 2px;
+}
+
+@media (max-width: 680px) {
+  .workflow-stages {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .workflow-steps {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .machine-table {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 420px) {
+  .machine-tab-panel {
+    padding: 10px;
+  }
+
+  .workflow-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .workflow-actions button {
+    flex: 1 1 140px;
+  }
+}
+
+/* ------------------------------------------ Visualisierungs-Tab */
+
+.machine-viz-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.machine-viz-stats {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.machine-viz-stats .machine-table {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .machine-viz-layout {
+    grid-template-columns: 1fr;
+  }
+}

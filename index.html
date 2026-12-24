@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Störgeist Studio</title>
+    <link rel="stylesheet" href="styles.css?v=1" />
+    <link rel="stylesheet" href="machine.css?v=1" />
+    <link rel="stylesheet" href="machine-daw.css?v=1" />
+    <link rel="stylesheet" href="beat.css?v=1" />
+    <link rel="stylesheet" href="bass.css?v=1" />
+    <link rel="stylesheet" href="melody.css?v=1" />
+    <link rel="stylesheet" href="fx.css?v=1" />
+    <link rel="stylesheet" href="modulation.css?v=1" />
+    <link rel="stylesheet" href="mixer.css?v=1" />
+    <script src="prime.js?v=1" defer></script>
+    <script src="knob.js?v=1" defer></script>
+    <script src="beat.js?v=1" defer></script>
+    <script src="beat-audio.js?v=1" defer></script>
+    <script src="bass.js?v=1" defer></script>
+    <script src="bass-audio.js?v=1" defer></script>
+    <script src="melody.js?v=1" defer></script>
+    <script src="melody-audio.js?v=1" defer></script>
+    <script src="fx.js?v=1" defer></script>
+    <script src="fx-audio.js?v=1" defer></script>
+    <script src="modulation.js?v=1" defer></script>
+    <script src="machine.js?v=1" defer></script>
+    <script src="machine-audio.js?v=1" defer></script>
+    <script src="machine-daw.js?v=1" defer></script>
+    <script src="machine-daw-audio.js?v=1" defer></script>
+    <script src="entropy-score.js?v=1" defer></script>
+    <script src="mixer.js?v=1" defer></script>
+    <script src="interact.min.js?v=1" defer></script>
+    <script src="machine-view.js?v=1" defer></script>
+    <script src="beat-view.js?v=1" defer></script>
+    <script src="bass-view.js?v=1" defer></script>
+    <script src="melody-view.js?v=1" defer></script>
+    <script src="fx-view.js?v=1" defer></script>
+    <script src="modulation-view.js?v=1" defer></script>
+    <script src="mixer-view.js?v=1" defer></script>
+    <script src="machine-daw-view.js?v=1" defer></script>
+    <script src="entropy-score-view.js?v=1" defer></script>
+    <script src="app.js?v=1" defer></script>
+  </head>
+  <body>
+    <header class="section-heading area-heading">
+      <h1>Störgeist Studio</h1>
+    </header>
+    <main>
+      <section class="card machine-card" data-page="machine" aria-labelledby="machine-title">
+        <header class="section-heading area-heading">
+          <h1 id="machine-title">Störgeist</h1>
+        </header>
+        <div class="machine-tabs" role="tablist" aria-label="Störgeist-Bereiche">
+          <button type="button" class="machine-tab" data-machine-tab="mixer" role="tab" aria-selected="true">Mixer <output id="machine-tab-entropy" aria-live="off">0</output></button>
+          <button type="button" class="machine-tab" data-machine-tab="stoergeist" role="tab" aria-selected="false">Beat <output id="machine-tab-audio" aria-live="off">aus</output></button>
+          <button type="button" class="machine-tab" data-machine-tab="studio" role="tab" aria-selected="false">Melodie <output id="machine-tab-daw" aria-live="off">aus</output></button>
+          <button type="button" class="machine-tab" data-machine-tab="begleitung" role="tab" aria-selected="false">Begleitung <output id="machine-tab-begleitung" aria-live="off">aus</output></button>
+          <button type="button" class="machine-tab" data-machine-tab="bass" role="tab" aria-selected="false">Bass <output id="machine-tab-bass" aria-live="off">aus</output></button>
+        </div>
+
+        <section class="machine-tab-panel" data-machine-panel="mixer" role="tabpanel" aria-label="Mischpult und Reaktor">
+          <div class="section-heading">
+            <h2 id="mixer-title">Mischpult & Reaktor</h2>
+            <output id="mixer-status" aria-live="off">5 Kanäle</output>
+          </div>
+          <div class="mixer-layout">
+            <div class="mixer-channels" id="mixer-channels" aria-label="Tonspuren"></div>
+            <div id="mixer-master" aria-label="Master-Kanal"></div>
+          </div>
+          <div class="mixer-viz-row">
+            <div class="mixer-display" id="mixer-display">
+              <div class="mixer-display-bar">
+                <span class="mixer-display-label">Master-Display</span>
+                <div class="daw-viz-modes" id="daw-viz-modes" role="group" aria-label="Visualisierungs-Modus"></div>
+                <span class="mixer-peak" role="group" aria-label="Master-Pegel und Clip-Anzeige">
+                  <span class="mixer-peak-led" id="daw-peak-led" data-clip="false" title="Clip-LED: leuchtet bei Uebersteuerung"></span>
+                  <output id="daw-peak-value" class="mixer-peak-value" title="Peak-Pegel (Hold)">−∞ dB</output>
+                </span>
+              </div>
+              <canvas id="daw-canvas" width="960" height="220" aria-label="Audio-Visualisierung des Master-Signals"></canvas>
+            </div>
+            <div class="entropy-score" id="entropy-score">
+              <div class="section-heading">
+                <h3 id="entropy-score-title">Song-Entropie</h3>
+                <output id="entropy-score-status" aria-live="off">–</output>
+              </div>
+              <div class="entropy-score-body">
+                <canvas id="entropy-score-canvas" width="520" height="110" aria-label="Verlauf der Song-Entropie mit Schwellwert"></canvas>
+                <div class="entropy-score-side">
+                  <div class="entropy-score-value"><output id="song-entropy-value">0,00</output> <span>aktuell · Schwellwert <output id="entropy-score-threshold">0,55</output></span></div>
+                  <div class="entropy-score-progress"><div class="entropy-score-progress-fill" id="entropy-score-progress-fill"></div><output id="entropy-score-progress-label">0 / 30 s</output></div>
+                  <div class="entropy-score-payout">Nächste Auszahlung: <output id="entropy-score-payout">25</output> Scribs <output class="entropy-score-payout-detail" id="entropy-score-payout-detail"></output></div>
+                  <div class="entropy-score-awards">Auszahlungen: <output id="entropy-score-awards">0</output></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mixer-reactor">
+            <table class="machine-table" aria-label="Entropie-Statistiken">
+              <tbody>
+                <tr><th>Entropie</th><td><output id="machine-entropy" aria-live="off">0</output></td><th>Rate</th><td><output id="machine-rate" aria-live="off">–</output></td></tr>
+                <tr><th>Bonus</th><td><output id="machine-multiplier" aria-live="off">x1,00</output></td><th>Laufzeit</th><td><output id="machine-uptime" aria-live="off">00:00:00</output></td></tr>
+                <tr><th>Prime-Treffer</th><td><output id="machine-prime-hits" aria-live="off">0</output></td><th>Astro-Updates</th><td><output id="machine-astro-updates" aria-live="off">0</output></td></tr>
+                <tr><th>Randomizes</th><td><output id="machine-randomizations" aria-live="off">0</output></td><th>Modus</th><td>aktiv + passiv</td></tr>
+                <tr><th>Overclock</th><td><output id="machine-overclock-status" aria-live="off">bereit</output></td><th>Aktion</th><td><button type="button" id="machine-overclock">Overclock (40)</button></td></tr>
+              </tbody>
+            </table>
+            <table class="machine-table" aria-label="Entropie-Quellen">
+              <tbody>
+                <tr><th>Prime-Hash</th><td><output id="machine-prime-value">–</output></td><td class="machine-table-rate"><output id="machine-prime-rate">–</output></td></tr>
+                <tr><th>Aspekte</th><td><output id="machine-astro-aspects">–</output></td><td class="machine-table-rate"><output id="machine-astro-rate">–</output></td></tr>
+                <tr><th>Mond / VOC</th><td><output id="machine-astro-moon">–</output></td><td class="machine-table-rate"><output id="machine-astro-seed">–</output></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="machine-tab-panel" data-machine-panel="stoergeist" role="tabpanel" aria-label="Beat" hidden>
+          <div class="section-heading">
+            <h2 id="beat-title">Beat-Sequenzer</h2>
+            <output id="beat-status" aria-live="off">Beat gestoppt</output>
+          </div>
+          <div class="beat-transport">
+            <button type="button" id="beat-transport" aria-pressed="false">Beat starten</button>
+            <label class="beat-knob">Tempo <input id="beat-tempo" type="range" min="40" max="240" step="1" value="100"><output id="beat-tempo-value">100 BPM</output></label>
+            <label class="beat-knob">Swing <input id="beat-swing" type="range" min="0" max="0.6" step="0.01" value="0.12"><output id="beat-swing-value">12 %</output></label>
+            <button type="button" id="beat-randomize">Randomize</button>
+            <button type="button" id="beat-clear">Clear</button>
+            <span class="beat-add-wrap">
+              <button type="button" id="beat-add-track" aria-expanded="false" aria-haspopup="true">+ Spur</button>
+              <div class="beat-add-menu" id="beat-add-menu" role="menu" aria-label="Instrument waehlen" hidden></div>
+            </span>
+            <button type="button" id="beat-fx-button" aria-expanded="false">FX</button>
+          </div>
+          <div class="beat-song">
+            <div class="beat-slots" id="beat-slots" role="group" aria-label="Pattern-Slots: Klick laedt, S speichert"></div>
+            <div class="beat-chain" id="beat-chain" role="group" aria-label="Pattern-Reihenfolge: Eintrag klicken entfernt, + anfuegen"></div>
+            <output class="beat-song-length" id="beat-song-length" aria-live="off">16 Schritte</output>
+          </div>
+          <div class="machine-popover beat-fx" id="beat-fx" hidden>
+            <div class="beat-fx-knob" id="beat-fx-filter"></div>
+            <div class="beat-fx-knob" id="beat-fx-delay"></div>
+            <div class="beat-fx-knob" id="beat-fx-feedback"></div>
+            <div class="beat-fx-knob" id="beat-fx-mix"></div>
+            <div class="beat-fx-knob" id="beat-fx-drive"></div>
+            <div class="beat-fx-knob" id="beat-fx-pan"></div>
+          </div>
+          <p class="beat-message" id="beat-message" role="status" hidden></p>
+          <div class="beat-tracks" id="beat-tracks" aria-label="Beat-Spuren"></div>
+          <div class="section-heading beat-divider">
+            <h2 id="fx-title">Effekte</h2>
+            <output id="fx-status" aria-live="off">Bereit</output>
+          </div>
+          <div class="fx-pads" id="fx-pads" role="group" aria-label="Effekt-Pads: Dauer und Intensität bauen, die FX-Spur im Sequenzer spielt sie"></div>
+          <div class="modulation-rack" id="beat-modulation"></div>
+          <div class="section-heading beat-divider">
+            <h2 id="workflow-title">Rausch-Klangformung</h2>
+            <output id="machine-audio-status" aria-live="off">Störgeist gestoppt</output>
+          </div>
+          <div class="workflow-actions">
+            <button type="button" id="machine-audio-toggle" aria-pressed="false">Störgeist starten</button>
+            <button type="button" id="workflow-randomize">Randomize (15)</button>
+            <label class="workflow-auto"><input type="checkbox" id="workflow-auto"> Auto</label>
+          </div>
+          <p class="machine-audio-message" id="machine-audio-message" role="status" hidden></p>
+          <svg class="machine-scope" viewBox="0 0 600 160" role="img" aria-labelledby="machine-scope-title">
+            <title id="machine-scope-title">Oszilloskop des randomisierten Audio-Signals</title>
+            <line class="machine-scope-grid" x1="0" y1="80" x2="600" y2="80" />
+            <polyline class="machine-scope-line" id="machine-scope-line" points="" />
+          </svg>
+          <div class="workflow-stages" id="workflow-stages" role="group" aria-label="Signalstufen, Stufe anklicken zum Einstellen">
+            <div class="workflow-stage">
+              <button type="button" class="workflow-stage-button" id="workflow-stage-btn-rauschen" data-stage="rauschen">Rauschen</button>
+            </div>
+            <div class="workflow-stage">
+              <button type="button" class="workflow-stage-button" id="workflow-stage-btn-loop" data-stage="loop" aria-expanded="false">Loop <output class="workflow-stage-value" id="workflow-stage-loop-value">–</output></button>
+              <div class="machine-popover workflow-stage-popover" id="workflow-stage-loop" hidden>
+                <label class="workflow-stage-param">Tempo <output id="workflow-tempo-value">–</output><input id="workflow-tempo" type="range" min="60" max="200" step="1" value="120"></label>
+                <label class="workflow-stage-param">Schritte <output id="workflow-loop-length-value">–</output><select id="workflow-loop-length"><option value="4">4</option><option value="8">8</option><option value="16" selected>16</option></select></label>
+              </div>
+            </div>
+            <div class="workflow-stage">
+              <button type="button" class="workflow-stage-button" id="workflow-stage-btn-lfo" data-stage="lfo" aria-expanded="false">LFO <output class="workflow-stage-value" id="workflow-stage-lfo-value">–</output></button>
+              <div class="machine-popover workflow-stage-popover" id="workflow-stage-lfo" hidden>
+                <label class="workflow-stage-param">Rate <output id="workflow-lfo-rate-value">–</output><input id="workflow-lfo-rate" type="range" min="0.05" max="8" step="0.05" value="0.5"></label>
+                <label class="workflow-stage-param">Tiefe <output id="workflow-lfo-depth-value">–</output><input id="workflow-lfo-depth" type="range" min="0" max="1" step="0.01" value="0.35"></label>
+              </div>
+            </div>
+            <div class="workflow-stage">
+              <button type="button" class="workflow-stage-button" id="workflow-stage-btn-filter" data-stage="filter" aria-expanded="false">Filter <output class="workflow-stage-value" id="workflow-stage-filter-value">–</output></button>
+              <div class="machine-popover workflow-stage-popover" id="workflow-stage-filter" hidden>
+                <label class="workflow-stage-param">Cutoff <output id="workflow-filter-value">–</output><input id="workflow-filter" type="range" min="100" max="6000" step="10" value="1200"></label>
+              </div>
+            </div>
+            <div class="workflow-stage">
+              <button type="button" class="workflow-stage-button" id="workflow-stage-btn-drive" data-stage="drive" aria-expanded="false">Drive <output class="workflow-stage-value" id="workflow-stage-drive-value">–</output></button>
+              <div class="machine-popover workflow-stage-popover" id="workflow-stage-drive" hidden>
+                <label class="workflow-stage-param">Distortion <output id="workflow-distortion-value">–</output><input id="workflow-distortion" type="range" min="0" max="0.8" step="0.01" value="0.2"></label>
+              </div>
+            </div>
+            <div class="workflow-stage">
+              <button type="button" class="workflow-stage-button" id="workflow-stage-btn-delay" data-stage="delay" aria-expanded="false">Delay <output class="workflow-stage-value" id="workflow-stage-delay-value">–</output></button>
+              <div class="machine-popover workflow-stage-popover" id="workflow-stage-delay" hidden>
+                <label class="workflow-stage-param">Zeit <output id="workflow-delay-value">–</output><input id="workflow-delay" type="range" min="0.03" max="0.8" step="0.01" value="0.25"></label>
+                <label class="workflow-stage-param">Feedback <output id="workflow-feedback-value">–</output><input id="workflow-feedback" type="range" min="0" max="0.75" step="0.01" value="0.35"></label>
+              </div>
+            </div>
+            <div class="workflow-stage">
+              <button type="button" class="workflow-stage-button" id="workflow-stage-btn-pan" data-stage="pan" aria-expanded="false">Pan <output class="workflow-stage-value" id="workflow-stage-pan-value">–</output></button>
+              <div class="machine-popover workflow-stage-popover" id="workflow-stage-pan" hidden>
+                <label class="workflow-stage-param">Panorama <output id="workflow-pan-value">–</output><input id="workflow-pan" type="range" min="-1" max="1" step="0.01" value="0"></label>
+              </div>
+            </div>
+            <div class="workflow-stage">
+              <button type="button" class="workflow-stage-button" id="workflow-stage-btn-output" data-stage="output" aria-expanded="false">Output <output class="workflow-stage-value" id="workflow-stage-output-value">aus</output></button>
+              <div class="machine-popover workflow-stage-popover" id="workflow-stage-output" hidden>
+                <button type="button" class="machine-action" id="workflow-stage-studio">Zur Melodie</button>
+              </div>
+            </div>
+          </div>
+          <div class="workflow-steps" id="workflow-steps" aria-label="Loop-Schritte, klicken zum Aktivieren"></div>
+        </section>
+
+        <section class="machine-tab-panel" data-machine-panel="studio" role="tabpanel" aria-label="DAW Melodie" hidden>
+          <div class="section-heading">
+            <h2 id="daw-title">DAW · Störgeist-Melodie</h2>
+            <output id="daw-status" aria-live="off">DAW gestoppt</output>
+          </div>
+          <div class="daw-transport">
+            <button type="button" id="daw-transport" aria-pressed="false">DAW starten</button>
+            <div class="daw-add" id="daw-add" role="group" aria-label="Module hinzufügen"></div>
+            <label class="daw-soundmode">Melodie-Sound
+              <select id="daw-soundmode">
+                <option value="rack">DAW-Rack</option>
+                <option value="synth">Eigener Synth</option>
+              </select>
+            </label>
+            <div class="daw-presets" role="group" aria-label="Sound-Presets">
+              <input id="daw-preset-name" type="text" placeholder="Sound-Name" maxlength="60">
+              <button type="button" id="daw-preset-save">Speichern</button>
+              <select id="daw-preset-select" aria-label="Gespeicherte Sounds"></select>
+              <button type="button" id="daw-preset-load">Laden</button>
+              <button type="button" id="daw-preset-delete">Löschen</button>
+            </div>
+            <label class="daw-master-gain">Master
+              <input type="range" id="daw-master-gain" min="0" max="1.5" step="0.01" value="0.8" aria-label="Master-Lautstaerke">
+            </label>
+          </div>
+          <div class="daw-rack-bar">
+            <span class="daw-rack-hint">Kabel: OUT klicken oder ziehen, dann Ziel wählen · Klick auf ein Kabel kappt es · Mausrad zoomt · Hintergrund ziehen verschiebt</span>
+            <div class="daw-zoom" role="group" aria-label="Zoom">
+              <button type="button" id="daw-zoom-out" aria-label="Herauszoomen">−</button>
+              <button type="button" id="daw-zoom-level" title="Zoom auf 100 % zurücksetzen">100 %</button>
+              <button type="button" id="daw-zoom-in" aria-label="Hineinzoomen">+</button>
+            </div>
+          </div>
+          <div class="daw-rack-wrap" id="daw-rack-wrap">
+            <div class="daw-world" id="daw-world">
+              <div class="daw-rack" id="daw-rack"></div>
+              <svg class="daw-cables" id="daw-cables" aria-hidden="true"></svg>
+            </div>
+          </div>
+          <div class="daw-lower">
+            <div class="daw-keyboard-wrap">
+              <div class="daw-octave">
+                <button type="button" id="daw-octave-down" aria-label="Oktave tiefer">−</button>
+                <output id="daw-octave-label">Oktave 4</output>
+                <button type="button" id="daw-octave-up" aria-label="Oktave höher">+</button>
+              </div>
+              <div class="daw-keyboard" id="daw-keyboard" role="group" aria-label="Klavier"></div>
+            </div>
+          </div>
+          <div class="section-heading beat-divider">
+            <h2 id="melody-title">Melodie · Piano-Roll</h2>
+            <output id="melody-status" aria-live="off">Melodie gestoppt</output>
+          </div>
+          <div class="melody-transport">
+            <button type="button" id="melody-transport" aria-pressed="false">Melodie starten</button>
+            <output id="melody-length" aria-live="off">16 Schritte · folgt Beat-Chain</output>
+            <span id="melody-message" class="melody-message" role="status" hidden></span>
+          </div>
+          <div class="melody-tracks" id="melody-tracks" aria-label="Piano-Roll: Klaviatur und Zeitstrahl mit Taktpunkten"></div>
+          <div class="modulation-rack" id="melody-modulation"></div>
+        </section>
+
+        <section class="machine-tab-panel" data-machine-panel="begleitung" role="tabpanel" aria-label="Begleitung" hidden>
+          <div class="section-heading">
+            <h2 id="begleitung-title">Begleitung · Piano-Roll</h2>
+            <output id="begleitung-status" aria-live="off">Begleitung gestoppt</output>
+          </div>
+          <div class="melody-transport">
+            <button type="button" id="begleitung-transport" aria-pressed="false">Begleitung starten</button>
+            <output id="begleitung-length" aria-live="off">16 Schritte · folgt Beat-Chain</output>
+            <span id="begleitung-message" class="melody-message" role="status" hidden></span>
+          </div>
+          <div class="melody-tracks" id="begleitung-tracks" aria-label="Piano-Roll: Klaviatur und Zeitstrahl mit Taktpunkten"></div>
+          <div class="modulation-rack" id="begleitung-modulation"></div>
+        </section>
+
+        <section class="machine-tab-panel" data-machine-panel="bass" role="tabpanel" aria-label="Bass" hidden>
+          <div class="section-heading">
+            <h2 id="bass-title">Bass · 16-Schritt-Bassline</h2>
+            <output id="bass-status" aria-live="off">Bass gestoppt</output>
+          </div>
+          <div class="bass-transport">
+            <button type="button" id="bass-transport" aria-pressed="false">Bass starten</button>
+            <button type="button" id="bass-randomize">Zufall</button>
+            <button type="button" id="bass-clear">Leer</button>
+            <span id="bass-message" class="bass-message" role="status" hidden></span>
+          </div>
+          <div class="bass-controls">
+            <span class="bass-control bass-tempo-follow">Tempo folgt Beat: <output id="bass-tempo-value">100 BPM</output></span>
+            <label class="bass-control">Welle <select id="bass-waveform"><option value="saw">Sägezahn</option><option value="square">Rechteck</option><option value="sine">Sinus</option><option value="triangle">Dreieck</option></select></label>
+            <span class="bass-control bass-octave">Oktave <button type="button" id="bass-octave-down" aria-label="Oktave tiefer">−</button> <output id="bass-octave-label">1</output> <button type="button" id="bass-octave-up" aria-label="Oktave höher">+</button></span>
+            <div class="bass-control bass-knob-control" id="bass-cutoff"></div>
+            <div class="bass-control bass-knob-control" id="bass-resonance"></div>
+            <div class="bass-control bass-knob-control" id="bass-sub"></div>
+            <div class="bass-control bass-knob-control" id="bass-glide"></div>
+            <div class="bass-control bass-knob-control" id="bass-drive"></div>
+            <div class="bass-control bass-knob-control" id="bass-gate"></div>
+            <div class="bass-control bass-knob-control" id="bass-filter-env"></div>
+          </div>
+          <div class="bass-steps" id="bass-steps" role="group" aria-label="Bass-Schritte"></div>
+          <div class="bass-edit">
+            <button type="button" id="bass-accent" class="bass-accent">Akzent</button>
+            <div class="bass-piano" id="bass-piano" role="group" aria-label="Noten des gewählten Schritts"></div>
+          </div>
+          <div class="modulation-rack" id="bass-modulation"></div>
+        </section>
+
+      </section>
+    </main>
+  </body>
+</html>

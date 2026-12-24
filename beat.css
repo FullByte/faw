@@ -1,0 +1,502 @@
+/* beat.css — Störgeist Beat-Sequenzer */
+
+.beat-transport {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.beat-transport > button,
+.beat-add-wrap > button {
+  padding: 6px 12px;
+  border: 1px solid #3f5b4c;
+  border-radius: 8px;
+  color: #d7f8b5;
+  background: #1d3329;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.beat-transport > button[aria-pressed="true"] {
+  border-color: #c5f277;
+  color: #07100e;
+  background: #c5f277;
+}
+
+.beat-knob {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #91a69b;
+  font-size: 10px;
+}
+
+.beat-knob input[type="range"] {
+  width: 110px;
+  accent-color: #c5f277;
+}
+
+.beat-knob output {
+  min-width: 52px;
+  color: #edf5f0;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 10px;
+}
+
+.beat-fx {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 6px 12px;
+  margin-bottom: 8px;
+  padding: 8px;
+}
+
+.beat-fx label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #91a69b;
+  font-size: 10px;
+}
+
+.beat-fx input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  accent-color: #c5f277;
+}
+
+/* FX-Drehregler: Knobs zentriert in ihren Grid-Zellen. */
+.beat-fx-knob {
+  display: grid;
+  justify-items: center;
+  --knob-accent: #c5f277;
+}
+
+.beat-message {
+  margin: 0 0 6px;
+  color: #f6c85f;
+  font-size: 11px;
+}
+
+.beat-tracks {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.beat-track {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 4px 8px;
+  align-items: center;
+  padding: 5px 6px;
+  border: 1px solid #21342c;
+  border-radius: 8px;
+  background: #060d0b;
+}
+
+.beat-track-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.beat-track-label {
+  overflow: hidden;
+  color: #b7c8bf;
+  font-size: 10px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.beat-mute {
+  padding: 1px 6px;
+  border: 1px solid #3f5b4c;
+  border-radius: 4px;
+  color: #91a69b;
+  background: transparent;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.beat-mute[data-active="true"] {
+  border-color: #ff9f8f;
+  color: #ff9f8f;
+  background: rgba(255, 159, 143, 0.15);
+}
+
+.beat-steps {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.beat-step {
+  position: relative;
+  min-width: 0;
+  height: 30px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #293d34;
+  border-radius: 4px;
+  color: #07100e;
+  background: #0d1b17;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 8px;
+  cursor: pointer;
+}
+
+.beat-step::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: calc(var(--beat-level, 0) * 100%);
+  background: rgba(197, 242, 119, 0.25);
+  pointer-events: none;
+}
+
+.beat-step[data-active="true"] {
+  border-color: #c5f277;
+  color: #07100e;
+  background: rgba(197, 242, 119, calc(0.25 + var(--beat-level, 0.5) * 0.6));
+}
+
+.beat-step[data-probability="0.75"],
+.beat-step[data-probability="0.5"],
+.beat-step[data-probability="0.25"] {
+  border-style: dashed;
+  border-color: #f6c85f;
+}
+
+.beat-step[data-current="true"] {
+  outline: 2px solid #f6c85f;
+  outline-offset: 1px;
+}
+
+/* Blockanfang (jede Chain-Position = 16 Schritte) markieren */
+.beat-step[data-block-start="true"],
+.beat-pitch[data-block-start="true"] {
+  box-shadow: inset 2px 0 0 #7fb36a;
+}
+
+/* Leere Slot-Bloecke sind gesperrt */
+.beat-step:disabled,
+.beat-pitch:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.beat-pitches {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.beat-pitch {
+  min-width: 0;
+  height: 14px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #293d34;
+  border-radius: 3px;
+  color: #91a69b;
+  background: linear-gradient(to top, rgba(78, 171, 247, calc(0.15 + var(--beat-pitch, 0.5) * 0.5)), #0d1b17);
+  font-size: 7px;
+  cursor: pointer;
+}
+
+.beat-pitch[data-active="true"] {
+  color: #d7f8b5;
+  border-color: #4dabf7;
+}
+
+.beat-pitch[data-current="true"] {
+  outline: 1px solid #f6c85f;
+}
+
+.beat-divider {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid #21342c;
+}
+
+@media (max-width: 700px) {
+  .beat-track {
+    grid-template-columns: 1fr;
+  }
+
+  .beat-pitches {
+    grid-column: 1;
+  }
+
+  .beat-step {
+    height: 24px;
+    font-size: 7px;
+  }
+}
+
+.beat-track-head .beat-track-remove {
+  padding: 0 5px;
+  border: 0;
+  border-radius: 4px;
+  color: #91a69b;
+  background: transparent;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.beat-track-head .beat-track-remove:hover {
+  color: #ff9f8f;
+  background: rgba(255, 159, 143, 0.12);
+}
+
+/* Pattern-Speicher und Chain: macht den Beat verlaengerbar. */
+.beat-song {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding: 8px;
+  border: 1px solid #293d34;
+  border-radius: 8px;
+  background: rgba(7, 16, 14, 0.55);
+}
+
+.beat-slots,
+.beat-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.beat-slot {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 2px;
+}
+
+.beat-slot-load,
+.beat-slot-save,
+.beat-chain-entry,
+.beat-chain-append {
+  padding: 4px 8px;
+  border: 1px solid #3f5b4c;
+  border-radius: 6px;
+  color: #d7f8b5;
+  background: #1d3329;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.beat-slot-load[data-filled="true"] {
+  border-color: #c5f277;
+  color: #07100e;
+  background: #c5f277;
+}
+
+.beat-slot-save {
+  padding: 4px 6px;
+  color: #91a69b;
+  font-size: 10px;
+}
+
+.beat-chain-entry {
+  border-style: dashed;
+}
+
+.beat-chain-entry[data-filled="false"] {
+  color: #5f7268;
+  border-color: #293d34;
+}
+
+.beat-chain-append {
+  color: #91a69b;
+  font-size: 10px;
+}
+
+.beat-chain-append:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.beat-song-length {
+  margin-left: auto;
+  color: #edf5f0;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 11px;
+}
+
+/* FX-Spur: Effekt-Kuerzel statt Velocity-Zahl. */
+.beat-step-fx[data-active="true"] {
+  border-color: #e0b64f;
+  color: #f5d67b;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+}
+
+/* FX-Effektwaehler (Rechtsklick auf einen FX-Schritt). */
+.beat-fx-picker {
+  position: fixed;
+  z-index: 60;
+  display: grid;
+  gap: 2px;
+  min-width: 150px;
+  padding: 6px;
+  border: 1px solid #3f5b4c;
+  border-radius: 8px;
+  background: rgba(12, 24, 20, 0.97);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.beat-fx-picker-title {
+  padding: 0 4px 4px;
+  color: #91a69b;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.beat-fx-picker-option {
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: #d7e4dc;
+  background: transparent;
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.beat-fx-picker-option:hover {
+  background: rgba(197, 242, 119, 0.12);
+}
+
+.beat-fx-picker-option[data-active="true"] {
+  border-color: #c5f277;
+  color: #c5f277;
+}
+
+/* + Spur: Instrumenten-Menu */
+.beat-add-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.beat-add-menu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 130px;
+  padding: 6px;
+  border: 1px solid #3f5b4c;
+  border-radius: 8px;
+  background: #0b1714;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+.beat-add-menu[hidden] {
+  display: none;
+}
+
+.beat-add-option {
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #d7f8b5;
+  background: transparent;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.beat-add-option:hover,
+.beat-add-option:focus-visible {
+  border-color: #c5f277;
+  background: rgba(197, 242, 119, 0.12);
+}
+
+/* Sound-Editor pro Spur */
+.beat-sound-toggle {
+  padding: 1px 6px;
+  border: 1px solid #3f5b4c;
+  border-radius: 4px;
+  color: #91a69b;
+  background: transparent;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.beat-sound-toggle[data-open="true"] {
+  border-color: #4dabf7;
+  color: #4dabf7;
+  background: rgba(77, 171, 247, 0.12);
+}
+
+.beat-sound {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 8px 10px;
+  border: 1px solid #21342c;
+  border-radius: 8px;
+  background: rgba(9, 18, 15, 0.6);
+}
+
+.beat-sound[hidden] {
+  display: none;
+}
+
+.beat-sound-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #91a69b;
+  font-size: 10px;
+}
+
+.beat-sound-control input[type="range"] {
+  width: 90px;
+  accent-color: #c5f277;
+}
+
+/* Sound-Regler als Drehregler. */
+.beat-sound-knob {
+  --knob-accent: #c5f277;
+}
+
+.beat-sound-knob .knob-dial {
+  width: 34px;
+  height: 34px;
+}
+
+.beat-sound-knob .knob-value,
+.beat-sound-knob .knob-label {
+  font-size: 8px;
+}
+
+.beat-sound-control output {
+  min-width: 46px;
+  color: #cfe8da;
+  font-variant-numeric: tabular-nums;
+}

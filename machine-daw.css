@@ -1,0 +1,622 @@
+/* machine-daw.css — Störgeist-Studio (DAW) */
+
+.daw-transport {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+/* Sound-Modus und Rack-Presets in der Transportzeile. */
+.daw-soundmode {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #91a69b;
+  font-size: 10px;
+}
+
+.daw-soundmode select,
+.daw-presets select,
+.daw-presets input {
+  border: 1px solid #3f5b4c;
+  border-radius: 4px;
+  color: #d7e4dc;
+  background: #0c1814;
+  font-size: 10px;
+  padding: 3px 6px;
+}
+
+.daw-presets {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.daw-presets input {
+  width: 110px;
+}
+
+.daw-presets select {
+  min-width: 110px;
+  max-width: 180px;
+}
+
+.daw-presets button {
+  padding: 3px 8px;
+  border: 1px solid #3f5b4c;
+  border-radius: 4px;
+  color: #c9d8cf;
+  background: rgba(7, 16, 14, 0.6);
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.daw-presets button:hover {
+  border-color: #c5f277;
+  color: #c5f277;
+}
+
+/* Master-Regler in der Transportzeile. */
+.daw-master-gain {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #91a69b;
+  font-size: 10px;
+}
+
+.daw-master-gain input[type="range"] {
+  width: 90px;
+  accent-color: #c5f277;
+}
+
+/* Leiste ueber dem Node-Canvas: Bedienungshinweis + Zoom. */
+.daw-rack-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.daw-rack-hint {
+  color: #5f7a6d;
+  font-size: 9px;
+}
+
+.daw-zoom {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.daw-zoom button {
+  min-width: 26px;
+  padding: 2px 6px;
+  border: 1px solid #3f5b4c;
+  border-radius: 5px;
+  color: #d7f8b5;
+  background: #1d3329;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.daw-zoom button:hover {
+  border-color: #c5f277;
+  color: #c5f277;
+}
+
+#daw-zoom-level {
+  min-width: 52px;
+  color: #91a69b;
+}
+
+.daw-transport > button {
+  padding: 6px 12px;
+  border: 1px solid #3f5b4c;
+  border-radius: 8px;
+  color: #d7f8b5;
+  background: #1d3329;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.daw-transport > button[aria-pressed="true"] {
+  border-color: #c5f277;
+  color: #07100e;
+  background: #c5f277;
+}
+
+.daw-add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.daw-add-button {
+  padding: 5px 10px;
+  border: 1px dashed #3f5b4c;
+  border-radius: 7px;
+  color: #91a69b;
+  background: transparent;
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.daw-add-button:hover {
+  border-color: #c5f277;
+  color: #d7f8b5;
+}
+
+/* ------------------------------------------------------------- Rack */
+
+.daw-rack-wrap {
+  position: relative;
+  overflow: auto;
+  max-width: 100%;
+  margin-bottom: 14px;
+  border: 1px solid #21342c;
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(197, 242, 119, 0.05), transparent 50%),
+    #060d0b;
+}
+
+/* Welt im Canvas: wird fuer den Zoom per transform skaliert
+   (Karten und Kabel skalieren gemeinsam). */
+.daw-world {
+  position: relative;
+  width: max-content;
+  min-width: 100%;
+  transform-origin: 0 0;
+}
+
+.daw-rack {
+  position: relative;
+  min-width: 100%;
+  min-height: 180px;
+}
+
+.daw-cables {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.daw-cable {
+  fill: none;
+  stroke: #c5f277;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0.75;
+  filter: drop-shadow(0 0 4px rgba(197, 242, 119, 0.5));
+  pointer-events: none;
+}
+
+/* Breite unsichtbare Klickflaeche: Kabel anklicken kappt die Verbindung. */
+.daw-cable-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 16;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+.daw-cable-group:hover .daw-cable {
+  stroke: #ff9f8f;
+  opacity: 1;
+}
+
+.daw-cable-pending {
+  stroke: #f6c85f;
+  stroke-dasharray: 6 5;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.daw-cable-lfo {
+  stroke: #f6c85f;
+  stroke-dasharray: 6 4;
+  filter: drop-shadow(0 0 4px rgba(246, 200, 95, 0.5));
+}
+
+.daw-module {
+  position: absolute;
+  width: 174px;
+  padding: 8px;
+  border: 1px solid #293d34;
+  border-radius: 10px;
+  background: linear-gradient(160deg, rgba(24, 44, 36, 0.95), rgba(10, 21, 18, 0.98));
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  touch-action: none;
+}
+
+.daw-module-header {
+  cursor: grab;
+}
+
+.daw-module-header:active {
+  cursor: grabbing;
+}
+
+.daw-module-osc { border-color: #4a6b4f; }
+.daw-module-filter { border-color: #3d5a6b; }
+.daw-module-drive { border-color: #6b4a3d; }
+.daw-module-delay { border-color: #5a4a6b; }
+.daw-module-lfo { border-color: #6b5f3d; }
+.daw-module-output { border-color: #c5f277; }
+
+.daw-module[data-muted="true"] {
+  opacity: 0.55;
+}
+
+.daw-module-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.daw-module-label {
+  overflow: hidden;
+  color: #edf5f0;
+  font-size: 11px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.daw-module-remove {
+  padding: 0 5px;
+  border: 0;
+  border-radius: 4px;
+  color: #91a69b;
+  background: transparent;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.daw-module-remove:hover {
+  color: #ff9f8f;
+  background: rgba(255, 159, 143, 0.12);
+}
+
+.daw-module-ports {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.daw-port {
+  padding: 6px 14px;
+  min-width: 52px;
+  min-height: 26px;
+  border: 1px solid #3f5b4c;
+  border-radius: 20px;
+  color: #91a69b;
+  background: #0d1b17;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.daw-port:hover {
+  border-color: #c5f277;
+  color: #d7f8b5;
+}
+
+.daw-port[data-pending="true"] {
+  border-color: #f6c85f;
+  color: #f6c85f;
+  box-shadow: 0 0 10px rgba(246, 200, 95, 0.45);
+}
+
+.daw-port[data-target="true"] {
+  border-style: dashed;
+  border-color: #c5f277;
+  color: #d7f8b5;
+  animation: daw-port-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes daw-port-pulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(197, 242, 119, 0); }
+  50% { box-shadow: 0 0 12px rgba(197, 242, 119, 0.55); }
+}
+
+.daw-port-out {
+  border-color: #c5f277;
+  color: #c5f277;
+}
+
+/* Eingang mit steckendem Kabel. */
+.daw-port-in[data-connected="true"] {
+  border-color: #c5f277;
+  color: #d7f8b5;
+  background: rgba(197, 242, 119, 0.14);
+}
+
+/* Drop-Ziel waehrend des Kabel-Ziehens (Port oder ganze Karte). */
+.daw-module[data-drop="true"] {
+  border-color: #c5f277;
+  box-shadow: 0 0 0 2px rgba(197, 242, 119, 0.35), 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.daw-module[data-drop="true"] .daw-port-in,
+.daw-module[data-drop="true"] .daw-port-out {
+  border-color: #c5f277;
+  color: #07100e;
+  background: #c5f277;
+}
+
+.daw-port[data-pending="true"] {
+  color: #07100e;
+  background: #c5f277;
+  box-shadow: 0 0 10px rgba(197, 242, 119, 0.7);
+}
+
+.daw-port:hover {
+  filter: brightness(1.3);
+}
+
+.daw-module-params {
+  display: grid;
+  gap: 4px;
+}
+
+.daw-param {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px;
+  color: #91a69b;
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.daw-param-value {
+  overflow: hidden;
+  padding: 1px 6px;
+  border: 1px solid #293d34;
+  border-radius: 4px;
+  color: #edf5f0;
+  background: #0d1b17;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 8px;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.daw-param-value:hover {
+  border-color: #c5f277;
+}
+
+.daw-param-popover {
+  min-width: 170px;
+}
+
+.daw-param-popover input[type="range"] {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  accent-color: #c5f277;
+}
+
+/* Zahlen-Parameter als Drehregler im Popover. */
+.daw-param-knob {
+  display: grid;
+  justify-items: center;
+  padding: 6px 4px;
+  --knob-accent: #c5f277;
+}
+
+.daw-param-popover select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #293d34;
+  border-radius: 4px;
+  color: #d7e5dc;
+  background: #0d1b17;
+  font-size: 9px;
+}
+
+/* Kanal-Regler direkt in der Modulkarte (Lautstaerke, Pan, Mute/Solo). */
+.daw-module-channel {
+  display: grid;
+  gap: 3px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed #293d34;
+}
+
+.daw-channel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.daw-channel-label {
+  color: #91a69b;
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.daw-channel-head output {
+  color: #edf5f0;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 8px;
+}
+
+.daw-module-channel input[type="range"] {
+  width: 100%;
+  height: 12px;
+  margin: 0;
+  accent-color: #c5f277;
+}
+
+.daw-channel-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.daw-channel-mute,
+.daw-channel-solo {
+  padding: 2px 0;
+  border: 1px solid #3f5b4c;
+  border-radius: 4px;
+  color: #91a69b;
+  background: transparent;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.daw-channel-mute[data-active="true"] {
+  border-color: #ff9f8f;
+  color: #ff9f8f;
+  background: rgba(255, 159, 143, 0.15);
+}
+
+.daw-channel-solo[data-active="true"] {
+  border-color: #f6c85f;
+  color: #f6c85f;
+  background: rgba(246, 200, 95, 0.15);
+}
+
+/* ---------------------------------------------------------- Klavier */
+
+.daw-lower {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.daw-keyboard-wrap {
+  min-width: 0;
+}
+
+.daw-octave {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.daw-octave button {
+  width: 22px;
+  height: 18px;
+  border: 1px solid #3f5b4c;
+  border-radius: 5px;
+  color: #d7f8b5;
+  background: #1d3329;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.daw-octave output {
+  color: #91a69b;
+  font-size: 10px;
+}
+
+.daw-keyboard {
+  position: relative;
+  display: flex;
+  height: 72px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #060d0b;
+  user-select: none;
+}
+
+.daw-key {
+  position: absolute;
+  top: 0;
+  padding: 0;
+  border-radius: 0 0 5px 5px;
+  cursor: pointer;
+}
+
+.daw-key-white {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 72px;
+  border: 1px solid #1c2b25;
+  background: linear-gradient(180deg, #d7e5dc, #9fb3a8);
+}
+
+.daw-key-black {
+  z-index: 1;
+  height: 46px;
+  border: 1px solid #000;
+  background: linear-gradient(180deg, #2c3a33, #0a1512);
+}
+
+.daw-key[data-pressed="true"].daw-key-white {
+  background: linear-gradient(180deg, #c5f277, #8fbf4a);
+}
+
+.daw-key[data-pressed="true"].daw-key-black {
+  background: linear-gradient(180deg, #c5f277, #4a6b2f);
+}
+
+/* ---------------------------------------------------- Visualisierung */
+
+.daw-viz {
+  display: grid;
+  gap: 6px;
+}
+
+.daw-viz-modes {
+  display: flex;
+  gap: 6px;
+}
+
+.daw-viz-mode {
+  padding: 4px 12px;
+  border: 1px solid #3f5b4c;
+  border-radius: 20px;
+  color: #91a69b;
+  background: transparent;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.daw-viz-mode[data-active="true"] {
+  border-color: #c5f277;
+  color: #07100e;
+  background: #c5f277;
+}
+
+#daw-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 960 / 220;
+  border: 1px solid #21342c;
+  border-radius: 12px;
+  background: #07100e;
+  cursor: crosshair;
+}
+
+.daw-viz .machine-param-table {
+  max-width: 420px;
+  margin-top: 6px;
+}

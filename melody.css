@@ -1,0 +1,287 @@
+/* melody.css — Störgeist Melodie-Spuren (Loop-Sequenzer) */
+
+.melody-transport {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.melody-transport > button {
+  padding: 6px 12px;
+  border: 1px solid #3f5b4c;
+  border-radius: 8px;
+  color: #d7f8b5;
+  background: #1d3329;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.melody-transport > button[aria-pressed="true"] {
+  border-color: #c5f277;
+  color: #07100e;
+  background: #c5f277;
+}
+
+.melody-transport output {
+  color: #91a69b;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 11px;
+}
+
+.melody-message {
+  color: #f0b5a0;
+  font-size: 11px;
+}
+
+.melody-tracks {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+/* Piano-Roll: Toolbar */
+.pr-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.pr-tab,
+.pr-mute,
+.pr-octave,
+.pr-randomize,
+.pr-clear {
+  padding: 3px 8px;
+  border: 1px solid #3f5b4c;
+  border-radius: 6px;
+  color: #d7f8b5;
+  background: #1d3329;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pr-tab.is-active {
+  border-color: #c5f277;
+  color: #07100e;
+  background: #c5f277;
+}
+
+.pr-mute[data-active="true"] {
+  border-color: #e07b5f;
+  color: #f5c5b5;
+}
+
+.pr-waveform {
+  padding: 3px 6px;
+  border: 1px solid #3f5b4c;
+  border-radius: 6px;
+  color: #d7f8b5;
+  background: #1d3329;
+  font: inherit;
+  font-size: 10px;
+}
+
+.pr-octave-label {
+  min-width: 18px;
+  color: #edf5f0;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* Piano-Roll: Lineal mit Taktpunkten */
+.pr-ruler {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(18px, 1fr);
+  margin-left: 52px;
+  border: 1px solid #293d34;
+  border-radius: 6px 6px 0 0;
+  background: rgba(7, 16, 14, 0.7);
+}
+
+.pr-ruler-cell {
+  padding: 2px 0;
+  border-left: 1px solid transparent;
+  color: #5f7268;
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  cursor: pointer;
+}
+
+.pr-ruler-cell.is-beat {
+  border-left-color: #3f5b4c;
+  color: #91a69b;
+}
+
+.pr-ruler-cell.is-bar {
+  border-left-color: #7fb36a;
+  color: #d7f8b5;
+  font-weight: 700;
+}
+
+.pr-ruler-cell.is-playhead {
+  background: rgba(224, 182, 79, 0.25);
+  color: #e0b64f;
+}
+
+/* Piano-Roll: Körper mit Klaviatur und Raster */
+.pr-body {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  border: 1px solid #293d34;
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  overflow: hidden;
+}
+
+.pr-keys {
+  display: grid;
+  grid-auto-rows: 14px;
+  border-right: 1px solid #3f5b4c;
+  background: rgba(7, 16, 14, 0.9);
+}
+
+.pr-key {
+  display: flex;
+  align-items: center;
+  padding-left: 4px;
+  border-bottom: 1px solid #1d3329;
+  color: #91a69b;
+  font-size: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.pr-key.is-white {
+  background: #cfd8cd;
+  color: #1d3329;
+}
+
+.pr-key.is-black {
+  background: #16241f;
+  color: #91a69b;
+}
+
+.pr-key.is-on {
+  background: #c5f277;
+  color: #07100e;
+  font-weight: 700;
+}
+
+.pr-grid {
+  display: grid;
+  grid-auto-rows: 14px;
+  background: rgba(7, 16, 14, 0.55);
+}
+
+.pr-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(18px, 1fr);
+}
+
+.pr-row.is-black {
+  background: rgba(22, 36, 31, 0.6);
+}
+
+.pr-cell {
+  border-left: 1px solid rgba(41, 61, 52, 0.4);
+  border-bottom: 1px solid rgba(29, 51, 41, 0.6);
+  cursor: pointer;
+}
+
+.pr-cell.is-beat {
+  border-left-color: #3f5b4c;
+}
+
+.pr-cell.is-bar {
+  border-left-color: #7fb36a;
+}
+
+.pr-cell.is-on {
+  background: rgba(127, 179, 106, 0.55);
+  box-shadow: inset 0 0 4px rgba(197, 242, 119, 0.35);
+}
+
+.pr-cell.is-on.is-accent {
+  background: rgba(197, 242, 119, 0.75);
+}
+
+/* Notenlaenge: Schwanz-Zellen hinter einer aktiven Note. */
+.pr-cell.is-tail {
+  background: rgba(127, 179, 106, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(197, 242, 119, 0.18);
+}
+
+/* Noten-Menü (Rechtsklick auf aktive Note): Velocity/Laenge als Knobs. */
+.pr-note-menu {
+  position: fixed;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 6px 10px;
+  align-items: start;
+  padding: 8px;
+  border: 1px solid #3f5b4c;
+  border-radius: 8px;
+  background: rgba(12, 24, 20, 0.97);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.pr-note-menu-title {
+  grid-column: 1 / -1;
+  color: #91a69b;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pr-note-menu [data-knob] {
+  display: grid;
+  justify-items: center;
+  --knob-accent: #c5f277;
+}
+
+.pr-note-menu-remove {
+  grid-column: 1 / -1;
+  padding: 4px 8px;
+  border: 1px solid #3f5b4c;
+  border-radius: 4px;
+  color: #ff9f8f;
+  background: rgba(7, 16, 14, 0.6);
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pr-note-menu-remove:hover {
+  border-color: #ff9f8f;
+}
+
+.pr-cell.is-playhead {
+  box-shadow: inset 1px 0 0 #e0b64f, inset -1px 0 0 #e0b64f;
+}
+
+.pr-cell.is-current {
+  background-color: rgba(197, 242, 119, 0.18);
+}
+
+/* Position des laufenden Beat-Songs (Master-Playhead) */
+.pr-cell.is-song {
+  box-shadow: inset 0 0 0 1px #4dabf7;
+}
+
+.pr-ruler-cell.is-song {
+  background: rgba(77, 171, 247, 0.22);
+  color: #9ecbff;
+}

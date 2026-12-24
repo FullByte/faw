@@ -1,0 +1,558 @@
+/* mixer.css — Störgeist-Mischpult im Konsolen-Look */
+
+.mixer-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.mixer-channels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+/* Kanalzug: dunkles Metall mit leichter Struktur, wie ein echtes Pult. */
+.mixer-strip {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  grid-template-areas:
+    "label label"
+    "meter fader"
+    "eq eq"
+    "pan pan"
+    "fx fx"
+    "buttons buttons"
+    "value value";
+  gap: 6px;
+  justify-items: center;
+  padding: 10px 8px;
+  border: 1px solid #293d34;
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(38, 58, 50, 0.9), rgba(12, 24, 20, 0.95)),
+    repeating-linear-gradient(90deg, transparent 0 3px, rgba(255, 255, 255, 0.015) 3px 4px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.mixer-strip-master {
+  border-color: #c5f277;
+  background:
+    linear-gradient(180deg, rgba(52, 74, 40, 0.95), rgba(16, 30, 18, 0.95)),
+    repeating-linear-gradient(90deg, transparent 0 3px, rgba(255, 255, 255, 0.02) 3px 4px);
+}
+
+.mixer-strip[data-silent="true"] {
+  opacity: 0.55;
+}
+
+.mixer-strip-label {
+  grid-area: label;
+  color: #edf5f0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Vertikaler Pegelmesser neben dem Fader; streckt sich auf die
+   Zeilenhoehe (bestimmt der Fader). */
+.mixer-meter {
+  grid-area: meter;
+  position: relative;
+  align-self: stretch;
+  width: 10px;
+  min-height: 76px;
+  overflow: hidden;
+  border: 1px solid #21342c;
+  border-radius: 3px;
+  background: #07100e;
+}
+
+.mixer-meter-fill {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 0;
+  background: linear-gradient(0deg, #51cf66, #c5f277 70%, #f6c85f 90%, #ff9f8f);
+  transition: height 80ms linear;
+}
+
+/* Gain als echter vertikaler Fader — Lautstaerke gehoert aufs Pult-Fader,
+   nicht auf einen Drehregler. */
+input.mixer-fader {
+  grid-area: fader;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 26px;
+  height: 120px;
+  margin: 0;
+  accent-color: #c5f277;
+  cursor: ns-resize;
+}
+
+/* Pan als horizontaler Slider ("Wohin"-Regler). */
+input.mixer-pan {
+  grid-area: pan;
+  width: 100%;
+  height: 14px;
+  margin: 0;
+  accent-color: #4dabf7;
+  cursor: ew-resize;
+}
+
+/* Master fuellt die volle Hoehe der Pult-Zeile: großer Fader + Meter. */
+#mixer-master {
+  display: grid;
+  min-width: 0;
+}
+
+.mixer-strip-master {
+  height: 100%;
+  grid-template-rows: auto minmax(140px, 1fr) auto auto auto auto auto;
+}
+
+.mixer-strip-master input.mixer-fader {
+  height: 100%;
+  min-height: 140px;
+}
+
+.mixer-strip-master .mixer-meter {
+  min-height: 140px;
+}
+
+/* EQ-Reihe: drei kompakte vertikale Regler (Tiefen/Mitten/Höhen). */
+.mixer-eq {
+  grid-area: eq;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  width: 100%;
+  padding: 4px 2px;
+  border-top: 1px solid #21342c;
+  border-bottom: 1px solid #21342c;
+}
+
+.mixer-eq-cell {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+
+.mixer-eq-label {
+  color: #91a69b;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* EQ-Knobs: kompakter als der Gain-Knob. */
+.mixer-eq-input {
+  --knob-accent: #f6c85f;
+}
+
+.mixer-eq-input .knob-dial {
+  width: 34px;
+  height: 34px;
+}
+
+.mixer-buttons {
+  grid-area: buttons;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  width: 100%;
+}
+
+.mixer-mute,
+.mixer-solo {
+  padding: 3px 0;
+  border: 1px solid #3f5b4c;
+  border-radius: 4px;
+  color: #91a69b;
+  background: rgba(7, 16, 14, 0.6);
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mixer-mute[data-active="true"],
+.mixer-mute.active {
+  border-color: #ff9f8f;
+  color: #ff9f8f;
+}
+
+.mixer-solo[data-active="true"],
+.mixer-solo.active {
+  border-color: #f6c85f;
+  color: #f6c85f;
+}
+
+.mixer-value {
+  grid-area: value;
+  color: #c9d8cf;
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sounddesign-Inserts pro Kanal: Filter, Drive, Delay, Reverb. */
+.mixer-fx {
+  grid-area: fx;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 6px 10px;
+  width: 100%;
+  padding: 6px 0 2px;
+  border-top: 1px solid #21342c;
+}
+
+.mixer-fx-row {
+  display: contents;
+}
+
+.mixer-filter-type {
+  flex: 0 0 100%;
+  margin: 0 0 2px;
+  padding: 2px 4px;
+  border: 1px solid #3f5b4c;
+  border-radius: 4px;
+  color: #c9d8cf;
+  background: rgba(7, 16, 14, 0.85);
+  font-size: 9px;
+}
+
+.mixer-knob {
+  --knob-accent: #f6a85f;
+}
+
+/* Beschriftete Slider im FX-Bereich (Mix/Send/Return — "Wie-viel"-Regler). */
+.mixer-slider {
+  display: grid;
+  flex: 0 0 64px;
+  gap: 2px;
+  justify-items: center;
+}
+
+.mixer-slider-label {
+  color: #91a69b;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+input.mixer-slider-input {
+  width: 100%;
+  height: 14px;
+  margin: 0;
+  accent-color: #f6a85f;
+  cursor: ew-resize;
+}
+
+.mixer-fx .knob-dial {
+  width: 36px;
+  height: 36px;
+}
+
+.mixer-fx .knob-value {
+  font-size: 8px;
+}
+
+/* --- Drehregler (knob.js) -------------------------------------------
+   Gemeinsames Aussehen fuer alle Knobs ueber [data-knob-root]; die
+   Akzentfarbe kommt je nach Regler aus --knob-accent. */
+[data-knob-root] {
+  display: inline-grid;
+  justify-items: center;
+  gap: 2px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  cursor: ns-resize;
+  outline: none;
+}
+
+.knob-dial {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border: 1px solid #3f5b4c;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.16), transparent 55%),
+    radial-gradient(circle at 50% 50%, #24363d 0%, #101d19 78%);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.6), 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+/* Wertebogen als Ring: fuellt sich von -135 Grad im Uhrzeigersinn. */
+.knob-dial::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 225deg,
+    var(--knob-accent, #c5f277) 0deg var(--knob-fill, 0deg),
+    rgba(255, 255, 255, 0.08) var(--knob-fill, 0deg) 270deg,
+    transparent 270deg 360deg
+  );
+  -webkit-mask: radial-gradient(circle, transparent 60%, #000 62%);
+  mask: radial-gradient(circle, transparent 60%, #000 62%);
+}
+
+.knob-indicator {
+  position: absolute;
+  top: 14%;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 36%;
+  border-radius: 1px;
+  background: linear-gradient(#edf5f0, rgba(237, 245, 240, 0.3));
+  transform: rotate(var(--knob-angle, -135deg));
+  transform-origin: 50% 100%;
+}
+
+[data-knob-root]:focus-visible .knob-dial {
+  border-color: var(--knob-accent, #c5f277);
+  box-shadow: 0 0 0 2px rgba(197, 242, 119, 0.35), inset 0 2px 5px rgba(0, 0, 0, 0.6);
+}
+
+.knob-value {
+  color: #c9d8cf;
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.knob-label {
+  color: #91a69b;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Song-Entropie: Messung, 30-s-Hold und Auszahlung im Mixer.
+   Liegt neben dem Master-Display in der Viz-Zeile. */
+.mixer-viz-row {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 12px;
+  align-items: stretch;
+  margin-top: 12px;
+}
+
+@media (max-width: 1100px) {
+  .mixer-viz-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.entropy-score {
+  padding: 8px 10px;
+  border: 1px solid #293d34;
+  border-radius: 10px;
+  background: rgba(16, 31, 26, 0.6);
+}
+
+.entropy-score[data-locked="true"] {
+  opacity: 0.65;
+}
+
+.entropy-score .section-heading h3 {
+  margin: 0;
+  color: #edf5f0;
+  font-size: 13px;
+}
+
+.entropy-score-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+  margin-top: 6px;
+}
+
+#entropy-score-canvas {
+  width: 100%;
+  height: 110px;
+  border: 1px solid #21342c;
+  border-radius: 6px;
+  background: #07100e;
+}
+
+.entropy-score-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 14px;
+  align-items: center;
+}
+
+.entropy-score-value {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.entropy-score-payout {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.entropy-score-awards {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+  white-space: nowrap;
+}
+
+.entropy-score-value output {
+  color: #c5f277;
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.entropy-score-value span {
+  color: #91a69b;
+  font-size: 10px;
+}
+
+.entropy-score-progress {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  min-width: 130px;
+  height: 16px;
+  overflow: hidden;
+  border: 1px solid #21342c;
+  border-radius: 4px;
+  background: #07100e;
+}
+
+.entropy-score-progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #51cf66, #c5f277);
+  transition: width 120ms linear;
+}
+
+.entropy-score-progress output {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #edf5f0;
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.entropy-score-payout,
+.entropy-score-awards {
+  color: #c9d8cf;
+  font-size: 11px;
+}
+
+.entropy-score-payout output {
+  color: #f6c85f;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.entropy-score-payout-detail {
+  display: block;
+  color: #91a69b;
+  font-size: 9px;
+}
+
+/* Reaktor-Statistiken (früher eigener Tab) kompakt unter dem Pult. */
+.mixer-reactor {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 6px 16px;
+  align-items: start;
+  margin-top: 10px;
+}
+
+.mixer-reactor .machine-table {
+  margin-bottom: 0;
+  font-size: 9px;
+}
+
+.mixer-reactor .machine-table th,
+.mixer-reactor .machine-table td {
+  padding: 2px 6px;
+}
+
+/* Master-Display: eingebautes Scope wie bei echten Konsolen.
+   Liegt in der Viz-Zeile neben der Song-Entropie, Metallrahmen mit Label-Leiste. */
+.mixer-display {
+  padding: 8px;
+  border: 1px solid #293d34;
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(38, 58, 50, 0.9), rgba(12, 24, 20, 0.95)),
+    repeating-linear-gradient(90deg, transparent 0 3px, rgba(255, 255, 255, 0.015) 3px 4px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.mixer-display-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  margin-bottom: 6px;
+}
+
+.mixer-display-label {
+  color: #91a69b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.mixer-display canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #1d3329;
+  border-radius: 6px;
+  background: #07100e;
+}
+
+/* Peak-/Clip-Anzeige in der Display-Leiste (ersetzt die entfernten
+   Viz-Parameter Reaktivitaet/Trails/Farbton). */
+.mixer-peak {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mixer-peak-led {
+  width: 10px;
+  height: 10px;
+  border: 1px solid #3f5b4c;
+  border-radius: 50%;
+  background: #1d3329;
+}
+
+.mixer-peak-led[data-clip="true"] {
+  border-color: #ff9f8f;
+  background: #ff9f8f;
+  box-shadow: 0 0 8px rgba(255, 159, 143, 0.8);
+}
+
+.mixer-peak-value {
+  min-width: 64px;
+  color: #c9d8cf;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}

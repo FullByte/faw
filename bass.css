@@ -1,0 +1,188 @@
+/* bass.css — Störgeist-Bassline (16-Schritt-Sequenzer) */
+
+.bass-transport {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.bass-transport button,
+.bass-accent {
+  padding: 4px 12px;
+  border: 1px solid #3f5b4c;
+  border-radius: 6px;
+  color: #d7e4dc;
+  background: rgba(16, 31, 26, 0.8);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#bass-transport[aria-pressed="true"] {
+  border-color: #c5f277;
+  color: #c5f277;
+}
+
+.bass-message {
+  color: #f6c85f;
+  font-size: 11px;
+}
+
+.bass-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 6px 10px;
+  border: 1px solid #293d34;
+  border-radius: 8px;
+  background: rgba(16, 31, 26, 0.6);
+}
+
+.bass-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #91a69b;
+  font-size: 11px;
+}
+
+.bass-control input[type="range"] {
+  width: 110px;
+  accent-color: #c5f277;
+}
+
+.bass-control select {
+  border: 1px solid #3f5b4c;
+  border-radius: 4px;
+  color: #d7e4dc;
+  background: #0c1814;
+  font-size: 11px;
+}
+
+.bass-control output {
+  min-width: 52px;
+  color: #c9d8cf;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Klang-Drehregler: Knob mit eigenem Label/Wert, Akzent wie das Pult. */
+.bass-knob-control {
+  display: grid;
+  justify-items: center;
+  --knob-accent: #c5f277;
+}
+
+.bass-knob-control .knob-dial {
+  width: 40px;
+  height: 40px;
+}
+
+.bass-octave button {
+  width: 22px;
+  border: 1px solid #3f5b4c;
+  border-radius: 4px;
+  color: #d7e4dc;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* 16-Schritt-Raster: vier Vierer-Gruppen wie ein Groovebox-Pattern. */
+.bass-steps {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.bass-step {
+  min-height: 52px;
+  padding: 4px 2px;
+  border: 1px solid #293d34;
+  border-radius: 6px;
+  color: #5f7268;
+  background: rgba(7, 16, 14, 0.7);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.bass-step:nth-child(4n + 1) {
+  border-left-color: #3f5b4c;
+}
+
+.bass-step.is-on {
+  border-color: #c5f277;
+  color: #0c1814;
+  background: linear-gradient(180deg, #d9f99d, #a3d635);
+  font-weight: 700;
+}
+
+.bass-step.is-accent {
+  box-shadow: 0 0 0 2px #f6c85f inset;
+}
+
+.bass-step.is-selected {
+  outline: 2px solid #4dabf7;
+  outline-offset: 1px;
+}
+
+.bass-step.is-current {
+  box-shadow: 0 0 8px rgba(197, 242, 119, 0.8);
+}
+
+/* Position des laufenden Beat-Songs (Master-Playhead) */
+.bass-step.is-song {
+  box-shadow: inset 0 0 0 2px #4dabf7;
+}
+
+.bass-edit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.bass-accent[data-active="true"] {
+  border-color: #f6c85f;
+  color: #f6c85f;
+}
+
+/* Klavier: 13 Tasten (Grundton bis Oktave), schwarze Tasten dunkler. */
+.bass-piano {
+  display: flex;
+  gap: 2px;
+  flex: 1;
+  min-width: 240px;
+}
+
+.bass-key {
+  flex: 1;
+  min-height: 44px;
+  border: 1px solid #293d34;
+  border-radius: 0 0 5px 5px;
+  color: #d7e4dc;
+  background: linear-gradient(180deg, #1c2f28, #0c1814);
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.bass-key[data-active="true"] {
+  border-color: #c5f277;
+  color: #c5f277;
+  background: linear-gradient(180deg, #2c4a38, #16281e);
+}
+
+/* Tempo-Anzeige: der Beat fuehrt, der Bass folgt nur. */
+.bass-tempo-follow {
+  color: #91a69b;
+  font-size: 11px;
+}
+
+.bass-tempo-follow output {
+  color: #edf5f0;
+  font-family: "SFMono-Regular", Consolas, monospace;
+}
